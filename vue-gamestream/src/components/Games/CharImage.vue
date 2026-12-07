@@ -1,21 +1,36 @@
 <script setup>
 import { defineProps } from 'vue'
+import IconChevronLeft from '../Icons/IconChevronLeft.vue';
+import IconChevronRight from '../Icons/IconChevronRight.vue';
 
 const props = defineProps({
   image: {
     type: String,
     required: true,
   },
-})
+});
 
+const icons = {
+  'left-chevron': IconChevronLeft,
+  'right-chevron': IconChevronRight
+};
 </script>
 
 <template>
-  <div class="char-image__image-container">
-    <img v-if="String(props.image).length" :src="props.image" :alt="Image" />
-    <p v-else>Keine Bilden verfügbar</p>
+  <div class="char-image">
+    <div class="char-image__controls">
+      <button class="char-image__button char-image__button--left">
+        <component :is="icons['left-chevron']"></component>
+      </button>
+      <button class="char-image__button char-image__button--right">
+        <component :is="icons['right-chevron']"></component>
+      </button>
+    </div>
+    <div class="char-image__image-container">
+      <img v-if="String(props.image).length" :src="props.image" :alt="Image" />
+      <p v-else>Keine Bilden verfügbar</p>
+    </div>
   </div>
-
 </template>
 
 <style scoped>
@@ -34,16 +49,15 @@ const props = defineProps({
 }
 
 .char-image__image-container {
-  width: 250px;
   border-radius: 0.5rem;
-
+  padding: 4px 0;
   background-color: #fff;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   text-align: center;
 }
 
 .char-image__image-container img {
-  width: 33%;
+  width: 95%;
   height: auto;
 }
 
@@ -54,14 +68,13 @@ const props = defineProps({
 .char-image__button {
   display: flex;
   align-items: center;
-  justify-content: center;
   background-color: var(--color-background-primary);
   border: none;
   cursor: pointer;
   height: 2.25rem;
   width: 2.25rem;
   border-radius: 50%;
-  position: absolute;
+  position: relative;
   color: var(--color-primary);
   top: calc(50% - 1rem);
   opacity: 0.5;
