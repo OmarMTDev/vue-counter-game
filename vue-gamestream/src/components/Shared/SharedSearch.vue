@@ -1,18 +1,32 @@
 <script setup>
-import IconSearch from '../Icons/IconSearch.vue'
+import IconSearch from '../Icons/IconSearch.vue';
+import { ref, computed } from 'vue';
+
+const model = defineModel();
+
+const isActive = ref();
+const onFocus =()=>{
+  isActive.value = true;
+}
+const onBlur =()=>{
+  isActive.value = false;
+}
+const searchClasses = computed(()=> ({'search--active': isActive.value}));
+
+const emit = defineEmits(['search']);
 
 </script>
 
 <template>
-  <form @submit="onSearch">
-    <div class="search" :class="classes">
+  <form @submit.prevent="()=> {emit('search')}">
+    <div class="search" :class="searchClasses" v-bind="$attrs">
       <input
         class="search__input"
         v-model="model"
-        @focus="onFocus"
-        @blur="onBlur"
         type="text"
         placeholder="Buscar"
+        @focus="onFocus"
+        @blur="onBlur"
       />
       <button class="search__submit" type="submit">
         <IconSearch />
@@ -23,7 +37,8 @@ import IconSearch from '../Icons/IconSearch.vue'
 
 <style scoped>
 .search {
-  width: 100%;
+  width: 90%;
+  margin: 0 3rem;
   display: flex;
   align-items: center;
   border: 1px solid #d9d9d9;

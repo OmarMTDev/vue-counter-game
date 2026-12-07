@@ -1,21 +1,41 @@
 <script setup>
-import { useSlots } from 'vue';
+import { ref, useSlots, defineEmits } from 'vue';
+import SharedSearch from '../Shared/SharedSearch.vue';
 
-
-defineProps({
-  games: Array,
-})
 
 const slots = useSlots();
-console.log("DEBUG", slots.title);
+const searchInput = ref();
+
+const emit = defineEmits(['setCharView']);
+
+const { characters } = defineProps({
+  characters: {
+    type: Array,
+    required: true
+  }
+});
+
+const onSearch = () => {
+  if(searchInput.value.trim() === ""){
+    emit('setCharView', characters);
+    return;
+  }
+
+  const filteredChars = characters.filter(cha => {
+    return cha.name.toLowerCase().includes(searchInput.value.toLowerCase());
+  });
+  emit('setCharView', filteredChars)
+};
+
 </script>
 
 <template>
   <section>
-      <slot name="title" />
+    <slot name="title" />
     <h2 v-if="slots.title === undefined">Recent games</h2>
+    <SharedSearch @search="onSearch" v-model="searchInput" class="my-class" id="search-form"/>
     <div class="game-layout">
-      <slot/>
+      <slot />
     </div>
   </section>
 </template>
