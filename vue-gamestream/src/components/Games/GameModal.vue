@@ -1,12 +1,16 @@
 <script setup>
+import { computed } from 'vue';
+import { modalStore } from '../Store/modalStore.js';
 import GameVideoPlayer from './GameVideoPlayer.vue'
+const videoSrc = computed(()=> {return modalStore.state.char.url});
+
 </script>
 
 <template>
-  <div class="game-modal" v-if="modal.state.show">
-    <div class="game-modal__backdrop" @click="modal.closeModal" />
+  <div class="game-modal" v-if="modalStore.state.show">
+    <div class="game-modal__backdrop" @click="modalStore.closeModal" />
     <div class="game-modal__content">
-      <GameVideoPlayer  />
+      <GameVideoPlayer :video="videoSrc"/>
     </div>
   </div>
 </template>

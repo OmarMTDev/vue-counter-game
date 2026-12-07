@@ -2,6 +2,7 @@
 import CharLocation from './CharLocation.vue'
 import IconPlayCircle from '../Icons/IconPlayCircle.vue'
 import CharImage from './CharImage.vue';
+import { modalStore } from '../Store/modalStore.js';
 
 defineProps({
   character: {
@@ -13,6 +14,7 @@ defineProps({
       image: [],
       species: "",
       location: {name: ""},
+      url: ""
     }),
   },
 })
@@ -27,7 +29,7 @@ defineProps({
       </h3>
       <div class="game-card__tags">
         <CharLocation :name="character.location.name"/>
-        <button class="game-card__video-icon">
+        <button @click.prevent="()=> modalStore.openModal(character)" class="game-card__video-icon">
           <IconPlayCircle />
         </button>
       </div>

@@ -1,6 +1,7 @@
 <script setup>
 
-defineProps({
+
+const props = defineProps({
   video: {
     type: String,
     required: true,
@@ -11,9 +12,9 @@ defineProps({
 
 <template>
   <div class="game-video-player">
-    <video controls ref="videoRef">
-      <source :src="video" type="video/mp4" />
-    </video>
+    <a href="props.video">
+    <h3>{{ props.video }}</h3>
+    </a>
   </div>
 </template>
 
